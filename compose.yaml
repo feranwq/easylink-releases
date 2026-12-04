@@ -17,7 +17,7 @@ services:
       AppSettings__PlanEnforcement__Enabled: "false"
       AppSettings__ObjectStorage__Provider: s3
       AppSettings__ObjectStorage__S3__Endpoint: http://minio:9000
-      AppSettings__ObjectStorage__S3__PublicBaseUrl: https://${PUBLIC_IP:?Set PUBLIC_IP in .env}:9000
+      AppSettings__ObjectStorage__S3__PublicBaseUrl: ${S3_PUBLIC_BASE_URL:-https://${PUBLIC_IP:?Set PUBLIC_IP in .env}:9000}
       AppSettings__ObjectStorage__S3__Region: ${S3_REGION:-us-east-1}
       AppSettings__ObjectStorage__S3__Bucket: ${MINIO_BUCKET:-easylink}
       AppSettings__ObjectStorage__S3__AccessKey: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
@@ -46,13 +46,13 @@ services:
       - easylink-server
       - minio
     ports:
-      - "80:80"
-      - "443:443"
-      - "9000:9000"
+      - "${HTTP_BIND:-80:80}"
+      - "${HTTPS_BIND:-443:443}"
+      - "${S3_BIND:-9000:9000}"
     environment:
       PUBLIC_IP: ${PUBLIC_IP:?Set PUBLIC_IP in .env}
     volumes:
-      - ./nginx/standalone-ip.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./${NGINX_CONFIG:-nginx/standalone-ip.conf.template}:/etc/nginx/templates/default.conf.template:ro
       - ./certbot/www:/var/www/certbot:ro
       - ./letsencrypt:/etc/letsencrypt:ro
 
@@ -97,6 +97,8 @@ services:
   certbot-renew:
     image: certbot/certbot:v5.8.0
     restart: unless-stopped
+    profiles:
+      - certificate-renewal
     depends_on:
       - nginx
     pid: service:nginx

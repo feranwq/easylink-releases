@@ -1,0 +1,6 @@
+.env
+/tls/
+/server-data/
+/miniodata/
+/certbot/
+/letsencrypt/
