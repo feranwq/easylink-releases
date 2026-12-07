@@ -1,0 +1,6 @@
+services:
+  nginx:
+    ports: !override
+      - "${LAN_IP:?Set LAN_IP in .env}:${EASYLINK_HTTP_PORT:-8080}:80"
+    volumes: !override
+      - ./nginx/local-http.conf:/etc/nginx/conf.d/default.conf:ro
