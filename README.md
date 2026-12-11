@@ -77,7 +77,7 @@ docker compose logs --tail=100 easylink-server
 
 修改或删除 `.env` 中的 `EASYLINK_ADMIN_API_KEY` 后，运行 `docker compose up -d` 重新应用配置。该密钥由环境变量管理。在管理页创建的其他密钥可独立使用和撤销。
 
-备份时先停止容器，再保存 `./server-data`、`./tls` 与 `.env`，并妥善保管其中的密钥。APNs 和 FCM 默认未启用，iOS 远程推送需要另行配置 APNs 凭证。
+备份时先停止容器，再保存 `./server-data`、`./tls` 与 `.env`，并妥善保管其中的密钥。iOS 远程通知使用 EasyLink 服务端内置的 Production APNs 凭据，Compose 默认开启原生通知模块，不需要自行配置 APNs `.p8`；可通过 `AppSettings__NativeNotification__Enabled` 关闭。该凭据仅适用于 App Store/TestFlight 的 Production 推送，Xcode 开发版 Sandbox token 不适用。Android FCM 仍需按需单独配置 Firebase 凭据。
 
 **已有 MinIO 部署请继续使用 [MinIO 部署说明](docs/minio-deployment.md)。** 切换到默认 Compose 不会迁移旧文件。需要 S3 直传的多文件组合上传也应继续使用 MinIO。
 

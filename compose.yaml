@@ -1,6 +1,6 @@
 services:
   easylink-server:
-    image: ${EASYLINK_SERVER_IMAGE:-wqferan/easylink-server:selfhost-2026.12.07}
+    image: ${EASYLINK_SERVER_IMAGE:-wqferan/easylink-server:selfhost-2026.12.11}
     restart: unless-stopped
     ports:
       - "127.0.0.1:5033:5033"
